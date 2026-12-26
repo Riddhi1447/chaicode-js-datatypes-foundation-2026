@@ -51,21 +51,42 @@
  *   findCheapestAndCostliest(150, 80, 200) // => { cheapest: 80, costliest: 200 }
  */
 export function parseFare(fareString) {
-  // Your code here
+  if(typeof fareString !== "string") return -1;
+  const floatingValue = parseFloat(fareString)
+  if(Number.isNaN(floatingValue)) return -1;
+  return floatingValue
 }
 
 export function roundFare(amount, decimalPlaces) {
-  // Your code here
+  if(typeof amount !== "number" || !Number.isInteger(decimalPlaces) || decimalPlaces < 0) return "";
+  return amount.toFixed(decimalPlaces)
 }
 
 export function calculateSurge(baseFare, surgeMultiplier) {
-  // Your code here
+  if(typeof baseFare !== "number" || !Number.isInteger(baseFare) || baseFare < 0 || typeof surgeMultiplier !== "number" || surgeMultiplier < 0) return 0;
+
+  return Math.ceil(baseFare * surgeMultiplier)
 }
 
 export function findCheapestAndCostliest(...fares) {
-  // Your code here
+  fares = fares.filter((e) => Number.isFinite(e))
+  if(fares.length === 0) return null;
+  const cheapest = Math.min(...fares)
+  const costliest = Math.max(...fares)
+  return{
+    cheapest,
+    costliest
+  }
 }
-
 export function getDistanceDifference(from, to) {
-  // Your code here
+  from = parseInt(from)
+  to = parseInt(to)
+  console.log(from , to);
+  
+  if(Number.isNaN(from) || Number.isNaN(to)) return -1
+  const distance = Math.abs(from - to)
+  console.log(distance);
+  
+  return distance;
 }
+getDistanceDifference(5,7)

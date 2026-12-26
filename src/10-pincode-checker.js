@@ -58,21 +58,35 @@
  *   isTruthy("")                 // => false
  */
 export function getDataType(value) {
-  // Your code here
+  if(Array.isArray(value)) return 'array'
+  if(value === null) return "null"
+  if(typeof value === "number") return "number"
+  if(typeof value === "string") return "string"
+  if(typeof value === "bigint") return "bigint"
+  if(typeof value === "boolean") return "boolean"
+  if(typeof value === "object") return "object"
+  if(typeof value === "symbol") return "symbol"
+  if(typeof value === "function") return "function"
+  if(typeof value === "undefined") return "undefined"
+  return ""
 }
 
 export function isValidParcelWeight(weight) {
-  // Your code here
+  if(typeof weight !== "number" || weight <= 0) return false
+  return Number.isFinite(weight);
 }
 
 export function isWholeNumber(value) {
-  // Your code here
+  if(typeof value !== "number") return false;
+  const result = Number.isInteger(value)
+  return result
 }
 
 export function isNotANumber(value) {
-  // Your code here
+  return Number.isNaN(value)
 }
 
 export function isTruthy(value) {
-  // Your code here
+  if(value === 0 || value === false || value === null || typeof value === "undefined" || value === "" || Number.isNaN(value)) return false
+  return true
 }

@@ -46,21 +46,47 @@
  *   splitAndJoinRangoli("red,blue", ",", "-")  // => "red-blue"
  */
 export function repeatPattern(pattern, times) {
-  // Your code here
+  if(typeof pattern !== "string" || typeof times !== 'number' || times < 0 || !Number.isInteger(times)) return ""
+  const newPattern = pattern.repeat(times)
+  return newPattern;
 }
 
 export function extractRangoliCenter(design, start, end) {
-  // Your code here
+  if (
+    typeof design !== "string" ||
+    typeof start !== "number" ||
+    typeof end !== "number"
+  ) return "";
+  
+  const extractedValue = design.slice(start,end)
+  
+  return extractedValue;
 }
 
 export function splitAndJoinRangoli(colorString, oldSep, newSep) {
-  // Your code here
+  if(typeof colorString !== "string") return ""
+  // const splittedRangoli = colorString.split(oldSep);
+  const joinedRangoli = colorString.split(oldSep).join(newSep);
+  
+  return joinedRangoli;
 }
 
 export function replaceRangoliColor(design, oldColor, newColor) {
-  // Your code here
+  if (
+      typeof design !== "string" ||
+      typeof oldColor !== "string" ||
+      typeof newColor !== "string"
+    ) return "";
+  const finalReplacedRangoli = design.replaceAll(oldColor,newColor)
+
+  return finalReplacedRangoli;
 }
 
 export function makeRangoliBorder(char, length) {
-  // Your code here
+  if(typeof char !== "string" || typeof length !== "number" || length <0) return ""
+  const beforeLength = char.repeat(length)
+  
+  const pattern = beforeLength.slice(0,length)
+
+  return pattern;
 }

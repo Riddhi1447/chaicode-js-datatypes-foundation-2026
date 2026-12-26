@@ -46,21 +46,38 @@
  *   hasSpecialIngredient("Elaichi Chai", "elaichi")  // => true
  */
 export function getChaiOrderLength(order) {
-  // Your code here
+  if(typeof order !== "string") return -1
+  const trimmedOrderLength = order.trim().length
+  
+  return trimmedOrderLength;
 }
 
 export function shoutChaiOrder(order) {
-  // Your code here
+  if (typeof order !== "string" || order.trim().length === 0) return "";
+  const upperShout = order.trim().toUpperCase();
+  return upperShout;
 }
 
 export function whisperChaiOrder(order) {
-  // Your code here
+  if (typeof order !== "string" || order.trim().length === 0) return "";
+  const lowerWhisper = order.trim().toLowerCase();
+  return lowerWhisper;
 }
 
 export function hasSpecialIngredient(order, ingredient) {
-  // Your code here
+  if (typeof order !== "string" || typeof ingredient !== "string") return false;
+  const hasAnyIngredient = order.toLowerCase().includes(ingredient.toLowerCase())
+  return hasAnyIngredient;
+  
 }
 
 export function getFirstAndLastChar(order) {
-  // Your code here
+  if (typeof order !== "string" || order.trim().length === 0) return null;
+  const first = order.trim().at(0)
+  const last = order.trim().at(-1)
+  
+  
+  return {first,
+    last
+  }
 }

@@ -53,17 +53,46 @@
  *   // => "RAJASTHANI THALI (Veg) - Items: dal - Rs.250.00"
  */
 export function createThaliDescription(thali) {
-  // Your code here
+  if(thali === null || typeof thali !== "object" || Array.isArray(thali)) return ""
+  const keys = ["name", "items", "price", "isVeg"]
+  const isValidKey = keys.every(key => thali.hasOwnProperty(key))
+  if(!isValidKey) return ""
+  const price = Number(thali.price.toFixed(2))
+  return `${thali.name.toUpperCase()} (${thali.isVeg ? "Veg" : "Non-Veg"}) - Items: ${thali.items.join(", ")} - Rs.${price}.00`;
 }
 
 export function getThaliStats(thalis) {
-  // Your code here
+  if(!Array.isArray(thalis) || thalis.length === 0) return null
+  const totalThalis = thalis.length
+  const vegCount = thalis.filter((obj) => obj.isVeg === true).length
+  const nonVegCount = thalis.filter((obj) => obj.isVeg === false).length
+  const avgPrice = (thalis.reduce((acc,curr) => (curr.price + acc), 0) / thalis.length).toFixed(2)
+  // const cheapest = Math.min(...thalis.map(obj => obj.price))
+  const cheapest = thalis.reduce((acc,curr) => Math.min(acc,curr.price), Infinity)
+  const costliest = Math.max(...thalis.map(obj => obj.price))
+  const names = thalis.map(obj => obj.name)
+  return { 
+    totalThalis,
+    vegCount,
+    nonVegCount, 
+    avgPrice,
+    cheapest, 
+    costliest, 
+    names
+  }
 }
-
 export function searchThaliMenu(thalis, query) {
-  // Your code here
+  if(!Array.isArray(thalis) || thalis.length === 0 || typeof query !== "string") return []
+  query = query.toLowerCase()
+  const searchedMenu = thalis.filter((obj) =>
+    obj.name.toLowerCase().includes(query) || obj.items.find(item => item.toLowerCase().includes(query)))
+  
+  return searchedMenu
 }
-
 export function generateThaliReceipt(customerName, thalis) {
-  // Your code here
+  if(!Array.isArray(thalis) || thalis.length === 0 || typeof customerName !== "string") return ""
+  const lineItems = thalis.map((obj) => `- ${obj.name} x Rs.${obj.price}`).join("\n");
+  const total = thalis.reduce((acc, curr) => curr.price + acc, 0)
+  const count = thalis.length
+  return `THALI RECEIPT\n---\nCustomer: ${customerName.toUpperCase()}\n${lineItems}\n---\nTotal: Rs.${total}\nItems: ${count}`
 }
